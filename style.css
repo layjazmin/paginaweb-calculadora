@@ -1,0 +1,570 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #08030e;
+    color: white;
+    font-family: 'Chiller', fantasy;
+    overflow-x: hidden;
+}
+
+/* BARRA DE NAVEGACIÓN */
+
+.navbar {
+    height: 72px;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    background: rgba(5, 2, 12, 0.94);
+    border-bottom: 3px solid #a900ff;
+
+    box-shadow: 0 5px 25px rgba(174, 0, 255, 0.35);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #d83cff;
+    text-decoration: none;
+
+    font-family: 'Bangers', cursive;
+    font-size: 30px;
+    letter-spacing: 1px;
+
+    text-shadow: 2px 2px #42006d;
+}
+
+.brand-icon {
+    font-size: 38px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 900;
+
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #e82aff;
+    border-bottom: 3px solid #e82aff;
+    padding-bottom: 8px;
+    text-shadow: 0 0 12px #db00ff;
+}
+
+.roblox-button {
+    color: white;
+    background: linear-gradient(135deg, #a000e8, #e52aff);
+    text-decoration: none;
+
+    padding: 13px 24px;
+
+    border: 3px solid white;
+    outline: 2px solid #a000e8;
+
+    font-family: 'Bangers', cursive;
+    font-size: 19px;
+    letter-spacing: 1px;
+
+    transform: skew(-5deg);
+    transition: 0.3s;
+}
+
+.roblox-button:hover {
+    transform: skew(-5deg) scale(1.07);
+    box-shadow: 0 0 25px #d000ff;
+}
+
+.roblox-icon {
+    font-size: 22px;
+    margin-right: 8px;
+}
+
+.menu-toggle {
+    display: none;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* PORTADA PRINCIPAL */
+
+.hero {
+    position: relative;
+
+    min-height: 720px;
+    height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(5, 0, 15, 0.25),
+            rgba(8, 0, 18, 0.55)
+        ),
+        url("img/selector/Fondo1.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 20%,
+            rgba(12, 0, 22, 0.38) 100%
+        );
+
+    pointer-events: none;
+}
+
+.hero-content {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: 75px;
+}
+
+/* LOGO */
+
+.logo-container {
+    width: min(750px, 75vw);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 5px;
+}
+
+.main-logo {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 15px #a500ff)
+        drop-shadow(0 8px 5px rgba(0, 0, 0, 0.8));
+
+    animation: logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* FRASE */
+
+.tagline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    color: white;
+    font-family: 'Bangers', cursive;
+    font-size: 25px;
+    letter-spacing: 2px;
+
+    text-shadow: 0 0 10px #c500ff;
+
+    margin-top: -5px;
+}
+
+.tagline b {
+    color: #e600ff;
+    font-size: 17px;
+}
+
+.tagline span {
+    color: #e000ff;
+    font-size: 30px;
+}
+
+/* BOTÓN JUGAR */
+
+.play-button {
+    margin-top: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 17px 42px;
+
+    background: linear-gradient(135deg, #a000e9, #ed20ff);
+    color: white;
+    text-decoration: none;
+
+    font-family: 'Bangers', cursive;
+    font-size: 32px;
+    letter-spacing: 2px;
+
+    border: 4px solid white;
+    outline: 3px solid #a000ff;
+
+    clip-path: polygon(
+        5% 0, 95% 0,
+        100% 18%, 96% 50%,
+        100% 82%, 95% 100%,
+        5% 100%, 0 82%,
+        4% 50%, 0 18%
+    );
+
+    transition: 0.3s;
+}
+
+.play-button:hover {
+    transform: scale(1.1);
+    filter: brightness(1.3);
+    box-shadow: 0 0 35px #dc00ff;
+}
+
+/* TEXTOS LATERALES */
+
+.side-text {
+    position: absolute;
+    top: 44%;
+    z-index: 2;
+
+    color: #ed39ff;
+    font-family: 'Bangers', cursive;
+    font-size: 23px;
+    line-height: 1.3;
+    letter-spacing: 1px;
+
+    text-shadow: 0 0 12px #c000ff;
+
+    transform: rotate(-8deg);
+}
+
+.side-text span {
+    display: block;
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.side-left {
+    left: 5%;
+    text-align: center;
+}
+
+.side-right {
+    right: 5%;
+    text-align: center;
+    transform: rotate(8deg);
+}
+
+/* TARJETAS INFERIORES */
+
+.features {
+    width: min(900px, 85%);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+
+    margin-top: 35px;
+}
+
+.feature-card {
+    min-height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 12px;
+
+    color: white;
+    text-decoration: none;
+
+    background: rgba(8, 0, 18, 0.9);
+
+    border: 2px solid #d000ff;
+
+    clip-path: polygon(
+        7% 0, 93% 0,
+        100% 20%, 96% 50%,
+        100% 80%, 93% 100%,
+        7% 100%, 0 80%,
+        4% 50%, 0 20%
+    );
+
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    background: linear-gradient(135deg, #4a006b, #a000ce);
+    transform: translateY(-7px);
+    filter: drop-shadow(0 0 10px #df00ff);
+}
+
+.feature-icon {
+    font-size: 32px;
+}
+
+.feature-card span:last-child {
+    font-family: 'Bangers', cursive;
+    font-size: 17px;
+}
+
+.feature-card small {
+    display: block;
+    color: #d92cff;
+    font-size: 14px;
+    margin-top: 3px;
+}
+
+/* SECCIONES INFERIORES */
+
+.extra-section {
+    min-height: 280px;
+    padding: 90px 20px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #10031c,
+            #210038,
+            #09010f
+        );
+
+    border-bottom: 2px solid #8e00d1;
+}
+
+.extra-section h2 {
+    color: #e72aff;
+    font-family: 'Bangers', cursive;
+    font-size: 45px;
+    letter-spacing: 3px;
+
+    text-shadow: 0 0 15px #ae00ff;
+}
+
+.extra-section p {
+    margin-top: 20px;
+    font-size: 19px;
+    color: #ddd;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #050108;
+    color: #a77ab8;
+    font-size: 13px;
+}
+
+/* RESPONSIVE - TABLETS */
+
+@media (max-width: 1000px) {
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+
+    .roblox-button {
+        font-size: 15px;
+        padding: 10px;
+    }
+
+    .side-text {
+        font-size: 17px;
+    }
+
+    .features {
+        gap: 10px;
+    }
+}
+
+/* RESPONSIVE - CELULARES */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        height: 65px;
+        padding: 0 5%;
+    }
+
+    .brand {
+        font-size: 23px;
+    }
+
+    .brand-icon {
+        font-size: 30px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .roblox-button {
+        display: none;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        gap: 0;
+
+        background: rgba(7, 0, 15, 0.98);
+        border-bottom: 2px solid #d000ff;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        width: 100%;
+        text-align: center;
+        padding: 17px;
+        border-bottom: 1px solid #3a124a;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+        padding-bottom: 17px;
+    }
+
+    .hero {
+        min-height: 750px;
+        height: auto;
+
+        background-position: center;
+    }
+
+    .hero-content {
+        padding-top: 120px;
+        padding-bottom: 40px;
+    }
+
+    .logo-container {
+        width: 95%;
+    }
+
+    .tagline {
+        font-size: 17px;
+        gap: 8px;
+    }
+
+    .play-button {
+        font-size: 25px;
+        padding: 14px 30px;
+    }
+
+    .side-text {
+        display: none;
+    }
+
+    .features {
+        width: 90%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 35px;
+    }
+
+    .feature-card {
+        min-height: 75px;
+    }
+
+    .extra-section h2 {
+        font-size: 35px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .tagline {
+        font-size: 14px;
+        gap: 5px;
+    }
+
+    .feature-card {
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .feature-icon {
+        font-size: 25px;
+    }
+
+    .feature-card span:last-child {
+        font-size: 14px;
+    }
+}
+.brand,
+.nav-links a,
+.roblox-button,
+.tagline,
+.play-button,
+.side-text,
+.feature-card span,
+.extra-section h2 {
+    font-family: 'Chiller', fantasy;
+}
